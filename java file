@@ -1,0 +1,53 @@
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+
+public class SimpleImageEncryptor {
+
+   
+    public static void encryptSwap(String inputPath, String outputPath) throws IOException {
+        BufferedImage image = ImageIO.read(new File(inputPath));
+        int width = image.getWidth();
+        int height = image.getHeight();
+        BufferedImage encrypted = new BufferedImage(width, height, image.getType());
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                encrypted.setRGB(width - x - 1, y, image.getRGB(x, y));
+            }
+        }
+
+        ImageIO.write(encrypted, "png", new File(outputPath));
+        System.out.println("Swap encrypted image saved to " + outputPath);
+    }
+
+    
+    public static void encryptXOR(String inputPath, String outputPath, int key) throws IOException {
+        BufferedImage image = ImageIO.read(new File(inputPath));
+        int width = image.getWidth();
+        int height = image.getHeight();
+        BufferedImage encrypted = new BufferedImage(width, height, image.getType());
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int pixel = image.getRGB(x, y);
+                encrypted.setRGB(x, y, pixel ^ key);
+            }
+        }
+
+        ImageIO.write(encrypted, "png", new File(outputPath));
+        System.out.println("XOR encrypted image saved to " + outputPath);
+    }
+
+ 
+    public static void main(String[] args) {
+        String inputImage = "I:\\langs\\projects\\task2\\hii.jpg";
+        try {
+            encryptSwap(inputImage, "encrypted_swap.png");
+            encryptXOR(inputImage, "encrypted_xor.png", 0x00FFFF); 
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
